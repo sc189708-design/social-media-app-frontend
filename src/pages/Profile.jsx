@@ -51,23 +51,25 @@ const Profile = () => {
 
     const handleProfilePicture = async (e) => {
         e.preventDefault();
+        if(!profilePic) {
+            setError('Please set profile img');
+            return;
+        }
         try {
+            setError('');
             const formdata = new FormData();
-            formdata.append('profilePicture', profilePic);
-
-            const res = await Api.put('/auth/profile-picture', formdata, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
+            formdata.append('profilePicture', profilePic)
+            const res = await Api.put('/auth/profile-picture', formdata);
 
             setProfileImage(res.data.profile);
-
-            const updateuser = { ...user, profile: res.data.profile || '' };
+            const updateuser = { ...user, profile: res.data.profile || ''};
             localStorage.setItem('user', JSON.stringify(updateuser));
-        } catch (err) {
-            console.error(err);
-            setError('Profile picture update nahi hui!');
+            setProfilePic(null);
+        } catch(err) {
+            console.error(err.response?.data || err);
+            setError(err.response?.data?.message || 'Profile picture update nahi ho rhai hai')
         }
-    };
+    }
 
     const handleDeletePost = async (postId) => {
         try {

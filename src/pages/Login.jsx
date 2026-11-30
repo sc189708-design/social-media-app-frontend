@@ -19,6 +19,7 @@ const Login = () => {
             const res = await Api.post('/auth/login', { email, password });
             localStorage.setItem('token', res.data.token);
             localStorage.setItem('user', JSON.stringify(res.data.user));
+            console.log('Login data', res.data.user);
             navigate('/home')
         } catch (err) {
             setError(err.response?.data?.message || 'Something went wrong. Please try again.')

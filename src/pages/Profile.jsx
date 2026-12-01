@@ -51,7 +51,7 @@ const Profile = () => {
 
     const handleProfilePicture = async (e) => {
         e.preventDefault();
-        if(!profilePic) {
+        if (!profilePic) {
             setError('Please set profile img');
             return;
         }
@@ -62,10 +62,10 @@ const Profile = () => {
             const res = await Api.put('/auth/profile-picture', formdata);
 
             setProfileImage(res.data.profile);
-            const updateuser = { ...user, profile: res.data.profile || ''};
+            const updateuser = { ...user, profile: res.data.profile || '' };
             localStorage.setItem('user', JSON.stringify(updateuser));
             setProfilePic(null);
-        } catch(err) {
+        } catch (err) {
             console.error(err.response?.data || err);
             setError(err.response?.data?.message || 'Profile picture update nahi ho rhai hai')
         }
@@ -87,7 +87,7 @@ const Profile = () => {
     };
 
     return (
-        <div className='min-h-screen bg-gray-100'>
+        <div className='min-h-screen w-full overflow-hidden bg-gray-100'>
             {/* Navbar */}
             <nav className='bg-white shadow-md p-4 flex justify-between items-center'>
                 <h1
@@ -137,15 +137,20 @@ const Profile = () => {
                         </div>
                     </div>
                     {/* Profile Picture Update */}
-                    <form onSubmit={handleProfilePicture} className="mt-4 flex gap-2">
-                        <input className=" flex-1 border border-gray-200 rounded-lg p-2"
+
+                    <form onSubmit={handleProfilePicture} className="mt-4 w-full flex gap-2">
+                        <input
+                            className="flex-1 min-w-0 text-sm text-gray-500 border p-1 rounded-lg"
                             type="file"
                             accept="image/*"
-                            onChange={(e) => setProfilePic(e.target.files[0])} />
-                        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 transition" type="submit">
-                            update
+                            onChange={(e) => setProfilePic(e.target.files[0])}
+                        />
+                        <button
+                            type="submit"
+                            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold shrink-0"
+                        >
+                            Upload
                         </button>
-
                     </form>
                 </div>
 

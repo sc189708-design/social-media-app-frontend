@@ -134,7 +134,7 @@ const Home = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#09090f] text-white">
+        <div className="min-h-screen w-full overflow-hidden bg-[#09090f] text-white">
 
             {/* Navbar */}
             <nav className="sticky top-0 z-50 bg-[#11111b]/90 backdrop-blur-xl border-b border-white/10">
@@ -163,7 +163,7 @@ const Home = () => {
                                 </div>
                             )}
 
-                            <span className="text-white font-semibold">
+                            <span className="text-white font-semibold hidden md:inline">
                                 Welcome, {user?.username}
                             </span>
                         </div>
@@ -171,14 +171,14 @@ const Home = () => {
 
                         <button
                             onClick={() => navigate('/Profile')}
-                            className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-purple-600 transition-all text-sm font-semibold"
+                            className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-purple-600 transition-all text-sm font-semibold hidden sm:inline-flex"
                         >
                             My Profile
                         </button>
 
                         <button
                             onClick={handleLogout}
-                            className="px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500 hover:text-white transition-all text-sm font-semibold"
+                            className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500 hover:text-white transition-all text-sm font-semibold"
                         >
                             Logout
                         </button>
@@ -188,7 +188,7 @@ const Home = () => {
             </nav>
 
             {/* Main Layout */}
-            <main className="max-w-350 mx-auto px-4 sm:px-6 py-8">
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
 

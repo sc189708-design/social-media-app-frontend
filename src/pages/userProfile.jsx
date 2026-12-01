@@ -66,11 +66,11 @@ const UserProfile = () => {
                         <div className="flex justify-between items-center">
                             <div className="flex items-center gap-6">
                                 {/* Profile Picture */}
-                                {userProfile.Profile ? (
+                                {userProfile.profile ? (
                                     <img
-                                        src={userProfile.Profile}
+                                        src={userProfile.profile}
                                         alt="Profile"
-                                        className="w-20 h-20 rounded-full object-center" />
+                                        className="w-20 h-20 rounded-full object-cover" />
                                 ) : (
                                     <div className="w-20 h-20 bg-blue-500 rounded-full text-white  flex justify-center items-center text-4xl font-bold">
                                         {userProfile.username?.charAt(0).toUpperCase()}
@@ -147,6 +147,6 @@ const UserProfile = () => {
         </div>
     )
 
-}
+}  
 
 export default UserProfile
